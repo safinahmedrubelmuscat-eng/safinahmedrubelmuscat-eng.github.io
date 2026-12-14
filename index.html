@@ -107,13 +107,18 @@
 <article class="blog-card"><span class="tag">CREATOR TOOLS</span><h3 data-bn="AI টুল ও কনটেন্ট ক্রিয়েশন" data-en="AI Tools & Content Creation">AI টুল ও কনটেন্ট ক্রিয়েশন</h3><p data-bn="ভিডিও, থাম্বনেইল, স্ক্রিপ্ট ও ডিজিটাল কাজের জন্য AI টুলের ব্যবহার।" data-en="Using AI tools for video, thumbnails, scripts and creative workflows.">ভিডিও, থাম্বনেইল, স্ক্রিপ্ট ও ডিজিটাল কাজের জন্য AI টুলের ব্যবহার।</p></article></div>
 <div class="social"><a href="https://youtube.com/@smrtechstudio" target="_blank" rel="noopener noreferrer">▶ YouTube · SMR Tech Studio</a><a href="https://www.facebook.com/share/1ETTRvJeGK/" target="_blank" rel="noopener noreferrer">f SMR Rubel Official</a><a href="https://www.facebook.com/share/1ALGZSjm4e/" target="_blank" rel="noopener noreferrer">f Safin Ahmed Rubel</a></div></div></section>
 <section class="section white" id="contact"><div class="wrap"><div class="contact"><div><div class="kicker" style="color:#8cddff" data-bn="চলুন কথা বলি" data-en="LET'S CONNECT">চলুন কথা বলি</div><h2 data-bn="আপনার পরবর্তী ডিজিটাল প্রজেক্ট নিয়ে কথা বলি" data-en="Let's discuss your next digital project">আপনার পরবর্তী ডিজিটাল প্রজেক্ট নিয়ে কথা বলি</h2><p data-bn="কাজ, সহযোগিতা বা ডিজিটাল মার্কেটিং নিয়ে কথা বলতে যোগাযোগ করুন।" data-en="Get in touch to discuss a project, collaboration or digital marketing support.">কাজ, সহযোগিতা বা ডিজিটাল মার্কেটিং নিয়ে কথা বলতে যোগাযোগ করুন।</p><div class="contact-details"><span>✉ safinahmedrubelmuscat@gmail.com</span><span>☎ +966 57 181 6884</span></div></div><a class="btn" href="mailto:safinahmedrubelmuscat@gmail.com?subject=Website%20Project%20Inquiry" data-bn="ইমেইল করুন ↗" data-en="Email me ↗">ইমেইল করুন ↗</a>
-<form class="contact-form" id="contactForm">
+<form class="contact-form" id="contactForm" action="https://formsubmit.co/safinahmedrubelmuscat@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New website inquiry — SMR Tech Studio">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://safinahmedrubelmuscat-eng.github.io/?sent=1#contact">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div><label for="visitorName" data-bn="আপনার নাম" data-en="Your name">আপনার নাম</label><input id="visitorName" name="name" autocomplete="name" required></div>
 <div><label for="visitorEmail" data-bn="আপনার ইমেইল" data-en="Your email">আপনার ইমেইল</label><input id="visitorEmail" name="email" type="email" autocomplete="email" required></div>
 <div class="full"><label for="visitorSubject" data-bn="বিষয়" data-en="Subject">বিষয়</label><input id="visitorSubject" name="subject" required></div>
 <div class="full"><label for="visitorMessage" data-bn="আপনার বার্তা" data-en="Your message">আপনার বার্তা</label><textarea id="visitorMessage" name="message" required></textarea></div>
-<button class="btn primary full" type="submit" data-bn="ইমেইল দিয়ে পাঠান ↗" data-en="Send by email ↗">ইমেইল দিয়ে পাঠান ↗</button>
-<p class="form-note full" data-bn="ফর্মটি আপনার ডিভাইসের ইমেইল অ্যাপ খুলবে। সেখান থেকে Send চাপলে বার্তা যাবে।" data-en="This form opens your email app. Review the message and press Send there.">ফর্মটি আপনার ডিভাইসের ইমেইল অ্যাপ খুলবে। সেখান থেকে Send চাপলে বার্তা যাবে।</p>
+<button class="btn primary full" type="submit" data-bn="বার্তা পাঠান ↗" data-en="Send message ↗">বার্তা পাঠান ↗</button>
+<p class="form-note full" data-bn="বার্তা সরাসরি আমার ইমেইলে যাবে। পাসওয়ার্ড বা গোপন তথ্য পাঠাবেন না।" data-en="Your message will go directly to my email. Do not send passwords or secret information.">বার্তা সরাসরি আমার ইমেইলে যাবে। পাসওয়ার্ড বা গোপন তথ্য পাঠাবেন না।</p>
+<p class="form-note full" id="formStatus" role="status" aria-live="polite"></p>
 </form></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><span>© <span id="year"></span> Safin Ahmed Rubel. সর্বস্বত্ব সংরক্ষিত।</span><span>Learn. Create. Grow. · <a class="backtop" href="#home">Back to top ↑</a></span></div></footer>
@@ -130,15 +135,7 @@ const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('n
 menuBtn.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));menuBtn.textContent=opened?'×':'☰';});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
 const contactForm=document.getElementById('contactForm');
-contactForm.addEventListener('submit',(event)=>{
- event.preventDefault();
- if(!contactForm.reportValidity()) return;
- const data=new FormData(contactForm);
- const subject=String(data.get('subject')||'Website inquiry');
- const body=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
- const mailto=`mailto:safinahmedrubelmuscat@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
- window.location.href=mailto;
-});
+if(new URLSearchParams(window.location.search).get('sent')==='1'){document.getElementById('formStatus').textContent=language==='bn'?'ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে।':'Thank you! Your message has been sent.';}
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body></html>
