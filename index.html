@@ -80,30 +80,7 @@
 .legal{background:#eef4fa;padding:44px 0}.legal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}.legal-card{background:#fff;border:1px solid #d8e3ee;border-top:3px solid #c9a45c;border-radius:18px;padding:24px}.legal h2{margin:0 0 14px;color:#07162c}.legal p{color:#43546b;line-height:1.75}@media(max-width:850px){.legal .wrap{grid-template-columns:1fr}}
 .qr-share{margin-top:20px}.qr-share svg{background:#fff;border:2px solid #c9a45c;border-radius:14px;padding:6px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Safin Ahmed Rubel","jobTitle":"Digital Creator","email":"safinahmedrubelmuscat@gmail.com","knowsAbout":["Digital Marketing","Content Creation","Video Editing","AI Tools","Technology Content"],"sameAs":["https://youtube.com/@smrtechstudio"]}
-const videoSearch=document.getElementById('videoSearch');
-const videoCards=[...document.querySelectorAll('#content article.project')].map(el=>({el,platform:'youtube'})).concat([...document.querySelectorAll('#facebook-videos article.project')].map(el=>({el,platform:'facebook'})));
-let videoPlatform='all';
-function applyVideoFilter(){
- const q=videoSearch.value.trim().toLowerCase();let shown=0;
- videoSearch.placeholder=language==='bn'?'যেমন: Jahez, ব্যাংক, robot…':'For example: Jahez, bank, robot…';
- videoCards.forEach(({el,platform})=>{
-  const words=[el.textContent,...el.querySelectorAll('[data-bn],[data-en]')].flatMap(x=>typeof x==='string'?[x]:[x.dataset.bn||'',x.dataset.en||'']).join(' ').toLowerCase();
-  const ok=(videoPlatform==='all'||videoPlatform===platform)&&(!q||words.includes(q));
-  el.style.display=ok?'':'none';if(ok)shown++;
- });
- document.querySelectorAll('#content .project-grid,#facebook-videos .project-grid').forEach(grid=>{
-  const any=[...grid.querySelectorAll('article.project')].some(x=>x.style.display!=='none');grid.style.display=any?'':'none';
-  const h=grid.previousElementSibling;if(h&&h.tagName==='H3')h.style.display=any?'':'none';
- });
- document.getElementById('facebook-videos').style.display=videoCards.some(x=>x.platform==='facebook'&&x.el.style.display!=='none')?'':'none';
- document.querySelectorAll('.video-filter').forEach(b=>{const on=b.dataset.filter===videoPlatform;b.style.cssText='border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:850;'+(on?'background:#c9a85c;color:#081426;border:1px solid #c9a85c':'background:transparent;color:#fff;border:1px solid #53657d');});
- document.getElementById('videoCount').textContent=shown===0?(language==='bn'?'কোনো ভিডিও পাওয়া যায়নি':'No videos found'):(language==='bn'?shown+'টি ভিডিও দেখানো হচ্ছে':'Showing '+shown+' videos');
-}
-videoSearch.addEventListener('input',applyVideoFilter);
-document.querySelectorAll('.video-filter').forEach(b=>b.addEventListener('click',()=>{videoPlatform=b.dataset.filter;applyVideoFilter();}));
-applyVideoFilter();
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Safin Ahmed Rubel","jobTitle":"Digital Creator","email":"safinahmedrubelmuscat@gmail.com","knowsAbout":["Digital Marketing","Content Creation","Video Editing","AI Tools","Technology Content"],"sameAs":["https://youtube.com/@smrtechstudio"]}</script>
 </head>
 <body>
 <div class="top"><div class="wrap"><span data-bn="ডিজিটাল মার্কেটিং • মিডিয়া • কনটেন্ট" data-en="Digital Marketing • Media • Content">ডিজিটাল মার্কেটিং • মিডিয়া • কনটেন্ট</span><span data-bn="বাংলা / English" data-en="Bangla / English">বাংলা / English</span></div></div>
@@ -294,5 +271,28 @@ document.getElementById('workEmail').addEventListener('click',()=>{
 const contactForm=document.getElementById('contactForm');
 if(new URLSearchParams(window.location.search).get('sent')==='1'){document.getElementById('formStatus').textContent=language==='bn'?'ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে।':'Thank you! Your message has been sent.';}
 document.getElementById('year').textContent=new Date().getFullYear();
+
+const videoSearch=document.getElementById('videoSearch');
+const videoCards=[...document.querySelectorAll('#content article.project')].map(el=>({el,platform:'youtube'})).concat([...document.querySelectorAll('#facebook-videos article.project')].map(el=>({el,platform:'facebook'})));
+let videoPlatform='all';
+function applyVideoFilter(){
+ const q=videoSearch.value.trim().toLowerCase();let shown=0;
+ videoSearch.placeholder=language==='bn'?'যেমন: Jahez, ব্যাংক, robot…':'For example: Jahez, bank, robot…';
+ videoCards.forEach(({el,platform})=>{
+  const words=[el.textContent,...el.querySelectorAll('[data-bn],[data-en]')].flatMap(x=>typeof x==='string'?[x]:[x.dataset.bn||'',x.dataset.en||'']).join(' ').toLowerCase();
+  const ok=(videoPlatform==='all'||videoPlatform===platform)&&(!q||words.includes(q));
+  el.style.display=ok?'':'none';if(ok)shown++;
+ });
+ document.querySelectorAll('#content .project-grid,#facebook-videos .project-grid').forEach(grid=>{
+  const any=[...grid.querySelectorAll('article.project')].some(x=>x.style.display!=='none');grid.style.display=any?'':'none';
+  const h=grid.previousElementSibling;if(h&&h.tagName==='H3')h.style.display=any?'':'none';
+ });
+ document.getElementById('facebook-videos').style.display=videoCards.some(x=>x.platform==='facebook'&&x.el.style.display!=='none')?'':'none';
+ document.querySelectorAll('.video-filter').forEach(b=>{const on=b.dataset.filter===videoPlatform;b.style.cssText='border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:850;'+(on?'background:#c9a85c;color:#081426;border:1px solid #c9a85c':'background:transparent;color:#fff;border:1px solid #53657d');});
+ document.getElementById('videoCount').textContent=shown===0?(language==='bn'?'কোনো ভিডিও পাওয়া যায়নি':'No videos found'):(language==='bn'?shown+'টি ভিডিও দেখানো হচ্ছে':'Showing '+shown+' videos');
+}
+videoSearch.addEventListener('input',applyVideoFilter);
+document.querySelectorAll('.video-filter').forEach(b=>b.addEventListener('click',()=>{videoPlatform=b.dataset.filter;applyVideoFilter();}));
+applyVideoFilter();
 </script>
 </body></html>
