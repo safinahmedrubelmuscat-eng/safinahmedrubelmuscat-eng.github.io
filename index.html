@@ -194,6 +194,17 @@
 <a class="btn" href="https://wa.me/966571816884?text=Assalamu%20alaikum%2C%20I%20found%20your%20website%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" data-bn="WhatsApp করুন ↗" data-en="WhatsApp me ↗">WhatsApp করুন ↗</a>
 <a class="btn" href="tel:+966571816884" data-bn="কল করুন ↗" data-en="Call me ↗">কল করুন ↗</a>
 <div aria-hidden="true" style="flex:0 0 100%;height:0"></div>
+<div id="shareContact" style="box-sizing:border-box;flex:1 0 100%;width:100%;max-width:720px;margin:0 auto;background:#081426;color:#ffffff;border:1px solid #c9a85c;border-radius:18px;padding:18px">
+<div style="color:#c9a85c;font-size:11px;font-weight:850;letter-spacing:1.6px;margin-bottom:7px">SMR TECH STUDIO</div>
+<h3 data-bn="পরে দরকার হলে রেখে দিন" data-en="Keep it for later" style="margin:0;font-size:21px;line-height:1.3">পরে দরকার হলে রেখে দিন</h3>
+<p data-bn="ওয়েবসাইটটি শেয়ার করুন, অথবা আমার কন্টাক্ট ফোনে সেভ করে রাখুন।" data-en="Share this website, or save my contact on your phone." style="color:#cbd6e6;line-height:1.6;margin:6px 0 15px">ওয়েবসাইটটি শেয়ার করুন, অথবা আমার কন্টাক্ট ফোনে সেভ করে রাখুন।</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" id="shareWebsite" style="display:inline-flex;align-items:center;gap:8px;background:#c9a85c;color:#081426;border:1px solid #c9a85c;border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;font-weight:850;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.7 6.8-4.4"></path><path d="m8.6 13.3 6.8 4.4"></path></svg><span data-bn="ওয়েবসাইট শেয়ার করুন" data-en="Share this website">ওয়েবসাইট শেয়ার করুন</span></button>
+<button type="button" id="saveContact" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:#ffffff;border:1px solid #71839c;border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;font-weight:850;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"></circle><path d="M3.5 20c.7-3.4 3-5 6.5-5 1.4 0 2.7.3 3.8.8"></path><path d="M18 14v6"></path><path d="M15 17h6"></path></svg><span data-bn="কন্টাক্ট সেভ করুন" data-en="Save contact">কন্টাক্ট সেভ করুন</span></button>
+</div>
+<p data-bn="কন্টাক্টে থাকবে: নাম • SMR Tech Studio • WhatsApp • Gmail • ওয়েবসাইট" data-en="The contact includes: name • SMR Tech Studio • WhatsApp • Gmail • website" style="color:#9fb0c5;font-size:12px;line-height:1.6;margin:14px 0 0">কন্টাক্টে থাকবে: নাম • SMR Tech Studio • WhatsApp • Gmail • ওয়েবসাইট</p>
+<p id="shareStatus" aria-live="polite" style="display:none;color:#8cddff;font-size:13px;font-weight:750;margin:10px 0 0"></p>
+</div>
 <form class="contact-form" id="workForm" style="border:1px solid #c9a45c;border-radius:18px;padding:20px;background:rgba(255,255,255,.05)">
 <div class="full"><h3 data-bn="কাজের জন্য অনুরোধ করুন" data-en="Request a service" style="margin:0 0 5px;font-size:23px">কাজের জন্য অনুরোধ করুন</h3><p data-bn="তথ্য দিন, সাজানো মেসেজ WhatsApp বা ইমেইলে খুলবে।" data-en="Fill this in and an organised message will open in WhatsApp or email." style="margin:0">তথ্য দিন, সাজানো মেসেজ WhatsApp বা ইমেইলে খুলবে।</p></div>
 <div><label for="workName" data-bn="আপনার নাম *" data-en="Your name *">আপনার নাম *</label><input id="workName" autocomplete="name" required></div>
@@ -242,6 +253,7 @@ langBtn.addEventListener('click',()=>{
  document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.dataset[language]});
  langBtn.textContent=language==='bn'?'EN':'বাংলা';
  if(typeof applyVideoFilter==='function')applyVideoFilter();
+ if(typeof updateShareStatus==='function')updateShareStatus();
 });
 const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('navlinks');
 menuBtn.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));menuBtn.textContent=opened?'×':'☰';});
@@ -294,5 +306,49 @@ function applyVideoFilter(){
 videoSearch.addEventListener('input',applyVideoFilter);
 document.querySelectorAll('.video-filter').forEach(b=>b.addEventListener('click',()=>{videoPlatform=b.dataset.filter;applyVideoFilter();}));
 applyVideoFilter();
+
+const websiteUrl='https://safinahmedrubelmuscat-eng.github.io/';
+let shareState='';
+function updateShareStatus(){
+ const el=document.getElementById('shareStatus');
+ const messages={
+  copied:{bn:'লিংক কপি হয়েছে।',en:'Link copied.'},
+  failed:{bn:'লিংক কপি করা যায়নি।',en:'The link could not be copied.'},
+  contact:{bn:'কন্টাক্ট ফাইল তৈরি হয়েছে।',en:'Contact file created.'}
+ };
+ if(!shareState){el.style.display='none';el.textContent='';return;}
+ el.textContent=messages[shareState][language];el.style.display='block';
+}
+async function copyWebsiteLink(){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(websiteUrl);return true;}
+ }catch(error){}
+ const area=document.createElement('textarea');
+ area.value=websiteUrl;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';
+ document.body.appendChild(area);area.select();
+ let copied=false;
+ try{copied=document.execCommand('copy');}catch(error){}
+ area.remove();return copied;
+}
+document.getElementById('shareWebsite').addEventListener('click',async()=>{
+ const data={title:'SMR Tech Studio',text:language==='bn'?'Safin Ahmed Rubel-এর SMR Tech Studio ওয়েবসাইট':'Safin Ahmed Rubel’s SMR Tech Studio website',url:websiteUrl};
+ if(navigator.share){
+  try{await navigator.share(data);shareState='';updateShareStatus();return;}
+  catch(error){if(error&&error.name==='AbortError')return;}
+ }
+ shareState=await copyWebsiteLink()?'copied':'failed';updateShareStatus();
+});
+document.getElementById('saveContact').addEventListener('click',()=>{
+ const vcard=[
+  'BEGIN:VCARD','VERSION:3.0','N:Rubel;Safin Ahmed;;;','FN:Safin Ahmed Rubel',
+  'ORG:SMR Tech Studio','TEL;TYPE=CELL:+966571816884',
+  'EMAIL;TYPE=INTERNET:safinahmedrubelmuscat@gmail.com','URL:'+websiteUrl,'END:VCARD'
+ ].join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob([vcard],{type:'text/vcard;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;link.download='Safin-Ahmed-Rubel.vcf';document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ shareState='contact';updateShareStatus();
+});
 </script>
 </body></html>
