@@ -80,7 +80,30 @@
 .legal{background:#eef4fa;padding:44px 0}.legal .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}.legal-card{background:#fff;border:1px solid #d8e3ee;border-top:3px solid #c9a45c;border-radius:18px;padding:24px}.legal h2{margin:0 0 14px;color:#07162c}.legal p{color:#43546b;line-height:1.75}@media(max-width:850px){.legal .wrap{grid-template-columns:1fr}}
 .qr-share{margin-top:20px}.qr-share svg{background:#fff;border:2px solid #c9a45c;border-radius:14px;padding:6px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Safin Ahmed Rubel","jobTitle":"Digital Creator","email":"safinahmedrubelmuscat@gmail.com","knowsAbout":["Digital Marketing","Content Creation","Video Editing","AI Tools","Technology Content"],"sameAs":["https://youtube.com/@smrtechstudio"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Safin Ahmed Rubel","jobTitle":"Digital Creator","email":"safinahmedrubelmuscat@gmail.com","knowsAbout":["Digital Marketing","Content Creation","Video Editing","AI Tools","Technology Content"],"sameAs":["https://youtube.com/@smrtechstudio"]}
+const videoSearch=document.getElementById('videoSearch');
+const videoCards=[...document.querySelectorAll('#content article.project')].map(el=>({el,platform:'youtube'})).concat([...document.querySelectorAll('#facebook-videos article.project')].map(el=>({el,platform:'facebook'})));
+let videoPlatform='all';
+function applyVideoFilter(){
+ const q=videoSearch.value.trim().toLowerCase();let shown=0;
+ videoSearch.placeholder=language==='bn'?'যেমন: Jahez, ব্যাংক, robot…':'For example: Jahez, bank, robot…';
+ videoCards.forEach(({el,platform})=>{
+  const words=[el.textContent,...el.querySelectorAll('[data-bn],[data-en]')].flatMap(x=>typeof x==='string'?[x]:[x.dataset.bn||'',x.dataset.en||'']).join(' ').toLowerCase();
+  const ok=(videoPlatform==='all'||videoPlatform===platform)&&(!q||words.includes(q));
+  el.style.display=ok?'':'none';if(ok)shown++;
+ });
+ document.querySelectorAll('#content .project-grid,#facebook-videos .project-grid').forEach(grid=>{
+  const any=[...grid.querySelectorAll('article.project')].some(x=>x.style.display!=='none');grid.style.display=any?'':'none';
+  const h=grid.previousElementSibling;if(h&&h.tagName==='H3')h.style.display=any?'':'none';
+ });
+ document.getElementById('facebook-videos').style.display=videoCards.some(x=>x.platform==='facebook'&&x.el.style.display!=='none')?'':'none';
+ document.querySelectorAll('.video-filter').forEach(b=>{const on=b.dataset.filter===videoPlatform;b.style.cssText='border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:850;'+(on?'background:#c9a85c;color:#081426;border:1px solid #c9a85c':'background:transparent;color:#fff;border:1px solid #53657d');});
+ document.getElementById('videoCount').textContent=shown===0?(language==='bn'?'কোনো ভিডিও পাওয়া যায়নি':'No videos found'):(language==='bn'?shown+'টি ভিডিও দেখানো হচ্ছে':'Showing '+shown+' videos');
+}
+videoSearch.addEventListener('input',applyVideoFilter);
+document.querySelectorAll('.video-filter').forEach(b=>b.addEventListener('click',()=>{videoPlatform=b.dataset.filter;applyVideoFilter();}));
+applyVideoFilter();
+</script>
 </head>
 <body>
 <div class="top"><div class="wrap"><span data-bn="ডিজিটাল মার্কেটিং • মিডিয়া • কনটেন্ট" data-en="Digital Marketing • Media • Content">ডিজিটাল মার্কেটিং • মিডিয়া • কনটেন্ট</span><span data-bn="বাংলা / English" data-en="Bangla / English">বাংলা / English</span></div></div>
@@ -146,6 +169,7 @@
 <article class="project"><span class="tag">INSTAGRAM</span><h3>Safin Ahmed Rubel</h3><p data-bn="@smrtechstudio — Instagram-এ আমার প্রোফাইল।" data-en="@smrtechstudio — my profile on Instagram.">@smrtechstudio — Instagram-এ আমার প্রোফাইল।</p><a href="https://www.instagram.com/smrtechstudio/" target="_blank" rel="noopener noreferrer" data-bn="প্রোফাইল দেখুন ↗" data-en="Visit profile ↗">প্রোফাইল দেখুন ↗</a></article>
 </div></div></section>
 <section class="section" id="content"><div class="wrap"><div class="kicker" data-bn="শিখুন ও জানুন" data-en="LEARN &amp; EXPLORE">শিখুন ও জানুন</div><h2 class="heading" data-bn="সবচেয়ে বেশি দেখা ভিডিও" data-en="Most Watched Videos">সবচেয়ে বেশি দেখা ভিডিও</h2><p class="sub" data-bn="SMR Tech Studio-র সবচেয়ে বেশি দেখা কাজের ভিডিও। নিয়ম বদলাতে পারে — কাজের আগে অফিসিয়াল অ্যাপে যাচাই করে নিন।" data-en="The most watched practical videos from SMR Tech Studio. Rules can change, so please check the official app before acting.">SMR Tech Studio-র সবচেয়ে বেশি দেখা কাজের ভিডিও। নিয়ম বদলাতে পারে — কাজের আগে অফিসিয়াল অ্যাপে যাচাই করে নিন।</p>
+<div id="videoSearchBox" style="background:#081426;color:#fff;border:1px solid #c9a85c;border-radius:18px;padding:18px;margin:24px 0 28px"><h3 data-bn="ভিডিও খুঁজুন" data-en="Search Videos" style="margin:0 0 4px;font-size:22px">ভিডিও খুঁজুন</h3><p data-bn="নাম লিখলেই মিল থাকা ভিডিওগুলো দেখাবে" data-en="Type a name to see matching videos" style="color:#cbd6e6;margin:0 0 14px">নাম লিখলেই মিল থাকা ভিডিওগুলো দেখাবে</p><input id="videoSearch" type="search" placeholder="যেমন: Jahez, ব্যাংক, robot…" style="box-sizing:border-box;width:100%;border:0;border-radius:12px;padding:13px 14px;font-size:16px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="video-filter" data-filter="all" data-bn="সব ভিডিও" data-en="All videos">সব ভিডিও</button><button type="button" class="video-filter" data-filter="youtube">YouTube</button><button type="button" class="video-filter" data-filter="facebook">Facebook</button></div><p id="videoCount" style="color:#9fb0c5;font-size:13px;margin:14px 0 0"></p></div>
 <div class="project-grid">
 <article class="project"><a href="https://www.youtube.com/watch?v=f2Bq_Aanxbo" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/f2Bq_Aanxbo/hqdefault.jpg" alt="Jahez Driver Registration" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:14px"></a><span class="tag" data-bn="YOUTUBE · 23K ভিউ" data-en="YOUTUBE · 23K VIEWS">YOUTUBE · 23K ভিউ</span><h3>Jahez Driver Registration</h3><p data-bn="Jahez ড্রাইভার রেজিস্ট্রেশনের নিয়ম।" data-en="How to complete Jahez driver registration.">Jahez ড্রাইভার রেজিস্ট্রেশনের নিয়ম।</p><a href="https://www.youtube.com/watch?v=f2Bq_Aanxbo" target="_blank" rel="noopener noreferrer" data-bn="ভিডিও দেখুন ↗" data-en="Watch video ↗">ভিডিও দেখুন ↗</a></article>
 <article class="project"><a href="https://www.youtube.com/watch?v=fx83IowhoG4" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/fx83IowhoG4/hqdefault.jpg" alt="HungerStation Driver Registration" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:14px"></a><span class="tag" data-bn="YOUTUBE · 20K ভিউ" data-en="YOUTUBE · 20K VIEWS">YOUTUBE · 20K ভিউ</span><h3>HungerStation Driver Registration</h3><p data-bn="HungerStation আইডি খোলার নিয়ম।" data-en="How to open a HungerStation driver ID.">HungerStation আইডি খোলার নিয়ম।</p><a href="https://www.youtube.com/watch?v=fx83IowhoG4" target="_blank" rel="noopener noreferrer" data-bn="ভিডিও দেখুন ↗" data-en="Watch video ↗">ভিডিও দেখুন ↗</a></article>
@@ -240,6 +264,7 @@ langBtn.addEventListener('click',()=>{
  document.documentElement.lang=language;
  document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.dataset[language]});
  langBtn.textContent=language==='bn'?'EN':'বাংলা';
+ if(typeof applyVideoFilter==='function')applyVideoFilter();
 });
 const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('navlinks');
 menuBtn.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));menuBtn.textContent=opened?'×':'☰';});
