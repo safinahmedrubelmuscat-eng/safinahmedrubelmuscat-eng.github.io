@@ -174,7 +174,7 @@ section[id]{scroll-margin-top:96px}
 <p data-bn="ওয়েবসাইটটি শেয়ার করুন, অথবা আমার কন্টাক্ট ফোনে সেভ করে রাখুন।" data-en="Share this website, or save my contact on your phone." style="color:#cbd6e6;line-height:1.6;margin:6px 0 15px">ওয়েবসাইটটি শেয়ার করুন, অথবা আমার কন্টাক্ট ফোনে সেভ করে রাখুন।</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <button type="button" id="shareWebsite" style="display:inline-flex;align-items:center;gap:8px;background:#c9a85c;color:#081426;border:1px solid #c9a85c;border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;font-weight:850;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.7 6.8-4.4"></path><path d="m8.6 13.3 6.8 4.4"></path></svg><span data-bn="ওয়েবসাইট শেয়ার করুন" data-en="Share this website">ওয়েবসাইট শেয়ার করুন</span></button>
-<button type="button" id="saveContact" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:#ffffff;border:1px solid #71839c;border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;font-weight:850;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"></circle><path d="M3.5 20c.7-3.4 3-5 6.5-5 1.4 0 2.7.3 3.8.8"></path><path d="M18 14v6"></path><path d="M15 17h6"></path></svg><span data-bn="কন্টাক্ট সেভ করুন" data-en="Save contact">কন্টাক্ট সেভ করুন</span></button>
+<button type="button" id="saveContact" style="display:inline-flex;align-items:center;gap:8px;background:#1faa55;color:#ffffff;border:1px solid #1faa55;border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;font-weight:850;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"></circle><path d="M3.5 20c.7-3.4 3-5 6.5-5 1.4 0 2.7.3 3.8.8"></path><path d="M18 14v6"></path><path d="M15 17h6"></path></svg><span data-bn="কন্টাক্ট সেভ করুন" data-en="Save contact">কন্টাক্ট সেভ করুন</span></button>
 </div>
 <p data-bn="কন্টাক্টে থাকবে: নাম • SMR Tech Studio • WhatsApp • Gmail • ওয়েবসাইট" data-en="The contact includes: name • SMR Tech Studio • WhatsApp • Gmail • website" style="color:#9fb0c5;font-size:12px;line-height:1.6;margin:14px 0 0">কন্টাক্টে থাকবে: নাম • SMR Tech Studio • WhatsApp • Gmail • ওয়েবসাইট</p>
 <p id="shareStatus" aria-live="polite" style="display:none;color:#8cddff;font-size:13px;font-weight:750;margin:10px 0 0"></p>
@@ -260,6 +260,7 @@ if(new URLSearchParams(window.location.search).get('sent')==='1'){document.getEl
 document.getElementById('year').textContent=new Date().getFullYear();
 
 const videoSearch=document.getElementById('videoSearch');
+if(videoSearch){
 const videoCards=[...document.querySelectorAll('#content article.project')].map(el=>({el,platform:'youtube'})).concat([...document.querySelectorAll('#facebook-videos article.project')].map(el=>({el,platform:'facebook'})));
 let videoPlatform='all';
 function applyVideoFilter(){
@@ -281,6 +282,7 @@ function applyVideoFilter(){
 videoSearch.addEventListener('input',applyVideoFilter);
 document.querySelectorAll('.video-filter').forEach(b=>b.addEventListener('click',()=>{videoPlatform=b.dataset.filter;applyVideoFilter();}));
 applyVideoFilter();
+}
 
 const websiteUrl='https://safinahmedrubelmuscat-eng.github.io/';
 let shareState='';
